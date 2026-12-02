@@ -8,7 +8,7 @@
 KPM_NAME("AuditPatch KPM");
 KPM_VERSION("v0.0.3");
 KPM_LICENSE("GPL v3");
-KPM_AUTHOR("Bruno Ancona");
+KPM_AUTHOR("Bruno Ancona,cgyf");
 KPM_DESCRIPTION("Replace sensitive context in audit log");
 
 struct audit_buffer;
