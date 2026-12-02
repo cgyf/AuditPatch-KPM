@@ -32,30 +32,30 @@ void before_audit_log_format(hook_fargs3_t *args, void *udata)
 
 static long audit_patch_init(const char *args, const char *event, void *__user reserved)
 {
-    pr_info("kpm_audit_patch: module init\n");
+    pr_info("[audit_hook]: module init\n");
 
     audit_log_format = (typeof(audit_log_format))kallsyms_lookup_name("audit_log_format");
 
     if (!audit_log_format) {
-        pr_err("kpm_audit_patch: Failed to find function audit_log_format\n");
+        pr_err("[audit_hook]: Failed to find function audit_log_format\n");
         return -1;
     }
 
     hook_err_t err = hook_wrap3(audit_log_format, before_audit_log_format, 0, 0);
 
     if (err) {
-        pr_err("kpm_audit_patch: Failed to hook audit_log_format: %d\n", err);
+        pr_err("[audit_hook]: Failed to hook audit_log_format: %d\n", err);
         return err;
     }
 
-    pr_info("kpm_audit_patch: audit_log_format hooked\n");
+    pr_info("[audit_hook]: audit_log_format hooked\n");
     return 0;
 }
 
 static long audit_patch_exit(void *__user reserved)
 {
     if (audit_log_format) unhook(audit_log_format);
-    pr_info("kpm_audit_patch: module exit\n");
+    pr_info("[audit_hook]: module exit\n");
     return 0;
 }
 
